@@ -1,5 +1,5 @@
 public class Main {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Group group = new Group("ИС-21", 2);
         group.addStudent(new Student("Иванов И.И.", "123456"));
         group.addStudent(new Student("Петров П.П.", "123457"));
