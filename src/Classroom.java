@@ -5,8 +5,15 @@ public class Classroom {
 
     public Classroom(String number, int capacity, boolean hasProjector) {
         this.number = number;
-        this.capacity = capacity;
+        this.capacity = checkCapacity(capacity);
         this.hasProjector = hasProjector;
+    }
+
+    private static int checkCapacity(int capacity) {
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Вместимость не может быть отрицательной");
+        }
+        return capacity;
     }
 
     public String getNumber() {
@@ -22,7 +29,7 @@ public class Classroom {
     }
 
     public void setCapacity(int capacity) {
-        this.capacity = capacity;
+        this.capacity = checkCapacity(capacity);
     }
 
     public boolean isHasProjector() {
