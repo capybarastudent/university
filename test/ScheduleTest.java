@@ -95,4 +95,23 @@ class ScheduleTest {
         // Assert
         assertEquals(6, hours);
     }
+
+    @Test
+    @DisplayName("Пары группы идут по дням недели, а внутри дня — по номеру")
+    void sortGroupLessonsByDayAndPair() {
+        Lesson tuesday = lecture(1, group, lesson.getDiscipline());
+        tuesday.setDay(Weekday.TUESDAY);
+        Lesson mondayThird = lecture(3, group, lesson.getDiscipline());
+        Lesson otherGroup = lecture(2, new Group("20131", 1), lesson.getDiscipline());
+        List<Lesson> original = List.of(tuesday, mondayThird, otherGroup, lesson);
+        for (Lesson item : original) {
+            assertTrue(schedule.addLesson(item));
+        }
+
+        List<Lesson> sorted = schedule.sortedLessonsOf(group);
+
+        assertEquals(List.of(lesson, mondayThird, tuesday), sorted);
+        sorted.clear();
+        assertEquals(original, schedule.getLessons());
+    }
 }

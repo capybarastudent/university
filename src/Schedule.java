@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Schedule {
@@ -49,6 +50,13 @@ public class Schedule {
             }
         }
 
+        return result;
+    }
+
+    public List<Lesson> sortedLessonsOf(Group group) {
+        List<Lesson> result = lessonsOf(group);
+        result.sort(Comparator.comparing(Lesson::getDay, Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparingInt(Lesson::getPairNumber));
         return result;
     }
 
